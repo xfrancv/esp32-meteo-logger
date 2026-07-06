@@ -1,24 +1,24 @@
-
 # ESP32-C3 Meteo Logger
 
-This repo describes a simple meteo logger based on ESP32-C3-zero that plugs in to an outlet. The logger measures temperature, humidity, CO2, preasure, and illuminance. The measurements are stored to memory and can be read via web server running on the device. 
+This repo describes a simple meteo logger based on ESP32-C3-zero that plugs into an outlet. The logger measures temperature, humidity, CO2, pressure, and illuminance in specified time interval. The measurements are stored to memory and can be read via web server running on the device. 
 
 ![Main page](./doc/main_page.png)
 ## List of components
-- [ESP32-c3-zero](doc/esp32-c3-zero.md)
-- [BME280](doc/bme280.md) - měření teploty, vlhkosti, tlaku
-- [SCD41](doc/scd41.md) - měření CO2, teploty, vlhkosti
-- [HLK-PM03](doc/hlk-pm03) - napájecí 230V AC-DC zdroj 3.3V/1A, izolovaný
+- [ESP32-c3-zero](doc/esp32-c3-zero.md) 
+- [BME280](doc/bme280.md) - temperature, humidity, pressure sensor 
+- [SCD41](doc/scd41.md) - CO2, temperature, humidity sensor
+- [HLK-PM03](doc/hlk-pm03) - AC/DC converter module
 - [vdrs07h275bse](doc/vdrs07h275bse.md) - vishay varistor
-- [bh1750](doc/bh1750.md) - měření intenzity světla
-- [sdfdf192s](doc/sdfdf192s.md) - thermal fuse
-- [df77s](doc/df77s.md) - thermal fuse 
+- [bh1750](doc/bh1750.md) - light sensor (measure illuminance in lux)
+- [df77s](doc/df77s.md) - thermal fuse
+- fuse 400 mA/250V
 - [DS3231 + AT24C32IIC](doc/ds3231.md) - real-time clock + 32 KBit eeprom memory
 
-The circuit is here. 
+The circuit diagram is [here](./doc/circuit.jpg).
 
-The entire device fits to a common plug-in splittrer. 
+The device fits to a plug-in splittrer. 
 ![Device](./doc/meteo_station.png)
+
 ## Code
 To program the ESP32 do the following:
 1. Open the source code in an editor: [source code](code/code.ino) (wire)
@@ -55,7 +55,8 @@ Set measurements interval:
 ```
 http://<esp32-ip>/setinterval?seconds=3600
 ```
-## Useful inks
+## Links
+These links where used when developing the logger:
 - [Create A Simple ESP32 Weather Station With BME280](https://lastminuteengineers.com/bme280-esp32-weather-station/?utm_source=chatgpt.com)
 - [OceanLabz](https://www.youtube.com/@Oceanlabzdotin)
 - [Using ESP32 C3 Zero Devboard’s LED](https://todd-d.medium.com/using-esp32-c3-zero-devboards-led-4bf4618f1459)
