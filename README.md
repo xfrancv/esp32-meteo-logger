@@ -1,38 +1,39 @@
 # ESP32-C3 Meteo Logger
 
-This repo describes a simple meteo logger based on ESP32-C3-zero that plugs into an outlet. The logger measures temperature, humidity, CO2, pressure, and illuminance in specified time interval. The measurements are stored to memory and can be read via web server running on the device. 
+This repo describes a simple meteo logger based on the ESP32-C3-Zero that plugs into a wall outlet. The logger measures temperature, humidity, CO2, pressure, and illuminance at a specified time interval. The measurements are stored in memory and can be read via a web server running on the device.
 
 ![Main page](./doc/main_page.png)
 ## List of components
-- [ESP32-c3-zero](doc/esp32-c3-zero.md) 
-- [BME280](doc/bme280.md) - temperature, humidity, pressure sensor 
-- [SCD41](doc/scd41.md) - CO2, temperature, humidity sensor
-- [HLK-PM03](doc/hlk-pm03) - AC/DC converter module
-- [vdrs07h275bse](doc/vdrs07h275bse.md) - vishay varistor
-- [bh1750](doc/bh1750.md) - light sensor (measure illuminance in lux)
-- [df77s](doc/df77s.md) - thermal fuse
-- fuse 400 mA/250V
-- [DS3231 + AT24C32IIC](doc/ds3231.md) - real-time clock + 32 KBit eeprom memory
+- [ESP32-C3-Zero](doc/esp32-c3-zero.md)
+- [BME280](doc/bme280.md) - temperature, humidity, and pressure sensor
+- [SCD41](doc/scd41.md) - CO2, temperature, and humidity sensor
+- [HLK-PM03](doc/hlk-pm03.md) - AC/DC converter module
+- [VDRS07H275BSE](doc/vdrs07h275bse.md) - Vishay varistor
+- [BH1750](doc/bh1750.md) - light sensor (measures illuminance in lux)
+- [DF77S](doc/df77s.md) - thermal fuse
+- 400 mA / 250 V fuse
+- [DS3231 + AT24C32](doc/ds3231.md) - real-time clock + 32 Kbit EEPROM
 
 The circuit diagram is [here](./doc/circuit.jpg).
 
-The device fits to a plug-in splittrer. 
+The device fits into a plug-in splitter.
 ![Device](./doc/meteo_station.png)
 
 ## Code
-To program the ESP32 do the following:
-1. Open the source code in an editor: [source code](code/code.ino) (wire)
-2. In the header set the SSID and PASSSWORD to access LAN via 2.4G WIFI:
+To program the ESP32, do the following:
+1. Open the [source code](code/code.ino) in an editor.
+2. In the header, set the SSID and password to access your LAN via 2.4 GHz WiFi:
 ```
 const char* ssid = "your_router_2.4G";  // Enter SSID here
 const char* password = "password";  //Enter Password here
 ```
-3. Compile and upload the code to ESP32.
-The steps 2 and 3 can be conveniently accomplished in [ArduinoIDE](https://docs.arduino.cc/software/ide/).
+3. Compile and upload the code to the ESP32.
+
+Steps 2 and 3 can be conveniently accomplished in the [Arduino IDE](https://docs.arduino.cc/software/ide/).
 
 ## Setting fixed IP on router
 
-On startup, the logger prints MAC address of the ESP32 as well as the current IP on UART port than needs to be connected to a terminal. The IP is necessary to access the device. It is useful to set the router to assign a fixed IP to the MAC address, so that the UART is not needed. 
+On startup, the logger prints the MAC address of the ESP32 as well as its current IP on the UART port, which needs to be connected to a terminal. The IP is required to access the device. It is convenient to configure the router to assign a fixed IP to the MAC address, so that the UART is no longer needed.
 ## Web Server
 
 Display current measurements:
@@ -51,12 +52,12 @@ Display hardware status and setup:
 ```
 http://<esp32-ip>/status
 ```
-Set measurements interval:
+Set the measurement interval:
 ```
 http://<esp32-ip>/setinterval?seconds=3600
 ```
 ## Links
-These links where used when developing the logger:
+These links were used when developing the logger:
 - [Create A Simple ESP32 Weather Station With BME280](https://lastminuteengineers.com/bme280-esp32-weather-station/?utm_source=chatgpt.com)
 - [OceanLabz](https://www.youtube.com/@Oceanlabzdotin)
 - [Using ESP32 C3 Zero Devboard’s LED](https://todd-d.medium.com/using-esp32-c3-zero-devboards-led-4bf4618f1459)
