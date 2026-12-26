@@ -1,0 +1,65 @@
+# Add this block to /config/configuration.yaml in Home Assistant.
+# Replace the sample IP address with your ESP32's actual address.
+# If a top-level "rest:" section already exists, append its list item
+# instead of creating another top-level key.
+rest:
+  - resource: "http://192.168.1.50/measurement"
+    method: GET
+    scan_interval: 30
+    timeout: 5
+    sensor:
+      - name: "Meteostation Temperature 1 (BME280)"
+        unique_id: meteo_temperature_1
+        value_template: "{{ value_json.temperature_1 }}"
+        availability: "{{ value_json.temperature_1 is number }}"
+        device_class: temperature
+        state_class: measurement
+        unit_of_measurement: "°C"
+
+      - name: "Meteostation Temperature 2 (SCD41)"
+        unique_id: meteo_temperature_2
+        value_template: "{{ value_json.temperature_2 }}"
+        availability: "{{ value_json.temperature_2 is number }}"
+        device_class: temperature
+        state_class: measurement
+        unit_of_measurement: "°C"
+
+      - name: "Meteostation Humidity 1 (BME280)"
+        unique_id: meteo_humidity_1
+        value_template: "{{ value_json.humidity_1 }}"
+        availability: "{{ value_json.humidity_1 is number }}"
+        device_class: humidity
+        state_class: measurement
+        unit_of_measurement: "%"
+
+      - name: "Meteostation Humidity 2 (SCD41)"
+        unique_id: meteo_humidity_2
+        value_template: "{{ value_json.humidity_2 }}"
+        availability: "{{ value_json.humidity_2 is number }}"
+        device_class: humidity
+        state_class: measurement
+        unit_of_measurement: "%"
+
+      - name: "Meteostation Pressure (BME280)"
+        unique_id: meteo_pressure
+        value_template: "{{ value_json.pressure }}"
+        availability: "{{ value_json.pressure is number }}"
+        device_class: atmospheric_pressure
+        state_class: measurement
+        unit_of_measurement: "hPa"
+
+      - name: "Meteostation CO2 (SCD41)"
+        unique_id: meteo_co2
+        value_template: "{{ value_json.co2 }}"
+        availability: "{{ value_json.co2 is number }}"
+        device_class: carbon_dioxide
+        state_class: measurement
+        unit_of_measurement: "ppm"
+
+      - name: "Meteostation Light (BH1750)"
+        unique_id: meteo_light
+        value_template: "{{ value_json.light }}"
+        availability: "{{ value_json.light is number }}"
+        device_class: illuminance
+        state_class: measurement
+        unit_of_measurement: "lx"

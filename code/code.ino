@@ -3,6 +3,7 @@ http://<esp32-ip>/
 http://<esp32-ip>/setrtc?date=2026-06-14&time=15:30:00
 http://<esp32-ip>/dump
 http://<esp32-ip>/status
+http://<esp32-ip>/measurement
 http://<esp32-ip>/setinterval?seconds=3600
 */
 
@@ -26,8 +27,8 @@ http://<esp32-ip>/setinterval?seconds=3600
 
 
 /*Put your SSID & Password*/
-const char* ssid = "your_router_2.4G";  // Enter SSID here
-const char* password = "password";      //Enter Password here
+const char* ssid = "Arpanet_2.4G";  // Enter SSID here
+const char* password = "Jindra1974";      //Enter Password here
 
 
 // -------------------- I2C addresses --------------------
@@ -994,6 +995,54 @@ String SendHTML(const LogRecord &record) {
   return ptr;
 }
 
+// ---- JSON endpoint for Home Assistant RESTful integration ----
+// GET /measurement
+// Units: temperature = deg C, humidity = %, pressure = hPa,
+//        CO2 = ppm, light = lux.
+// The existing LogRecord uses sentinel values for missing data.
+// Convert those sentinels to JSON null instead of reporting them as
+// real measurements. Temperatures are stored in hundredths of deg C.
+void appendMeasurementJsonField(String &json, const char *name,
+                                int32_t rawValue, int32_t missingValue,
+                                bool valueIsHundredths, bool addComma) {
+  json += '"';
+  json += name;
+  json += "\":";
+
+  if (rawValue == missingValue) {
+    json += "null";
+  } else if (valueIsHundredths) {
+    json += String(rawValue / 100.0f, 2);
+  } else {
+    json += String(rawValue);
+  }
+
+  if (addComma) {
+    json += ',';
+  }
+}
+
+void handle_Measurement() {
+  // Read sensors on demand without changing EEPROM log timing.
+  // SCD41 values use the existing cache if a fresh reading is not ready.
+  LogRecord record = takeMeasurement();
+
+  String json;
+  json.reserve(256);
+  json += '{';
+  appendMeasurementJsonField(json, "temperature_1", record.bme_temperature_x100, INT16_MAX, true, true);
+  appendMeasurementJsonField(json, "temperature_2", record.scd_temperature_x100, INT16_MAX, true, true);
+  appendMeasurementJsonField(json, "humidity_1", record.bme_humidity, UINT8_MAX, false, true);
+  appendMeasurementJsonField(json, "humidity_2", record.scd_humidity, UINT8_MAX, false, true);
+  appendMeasurementJsonField(json, "pressure", record.bme_preasure_pa, UINT16_MAX, false, true);
+  appendMeasurementJsonField(json, "co2", record.scd_co2_ppm, UINT16_MAX, false, true);
+  appendMeasurementJsonField(json, "light", record.light_lux, UINT16_MAX, false, false);
+  json += '}';
+
+  server.sendHeader("Cache-Control", "no-store");
+  server.send(200, "application/json", json);
+}
+
 void handle_OnConnect() {
 
   LogRecord record = takeMeasurement();
@@ -1053,6 +1102,7 @@ void setupWebServer(void) {
   server.on("/dump", handle_Dump);
   server.on("/setrtc", handle_SetRtc);
   server.on("/status", handle_Status);
+  server.on("/measurement", HTTP_GET, handle_Measurement);
   server.on("/setinterval", handle_SetLogInterval);
 
   server.begin();
